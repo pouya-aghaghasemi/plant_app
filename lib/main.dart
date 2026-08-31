@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:plant_app1/pages/home_page.dart';
-
+import 'package:flutter/gestures.dart';
 void main() {
   runApp(const MyApp());
 }
@@ -14,8 +14,16 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Flutter Demo',
-
+      scrollBehavior: MyCustomScrollBehavior(),
       home: MyHomePage(),
     );
   }
+}
+
+class MyCustomScrollBehavior extends MaterialScrollBehavior {
+  @override
+  Set<PointerDeviceKind> get dragDevices => {
+    PointerDeviceKind.touch,
+    PointerDeviceKind.mouse,
+  };
 }
