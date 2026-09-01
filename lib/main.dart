@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:plant_app1/pages/home_page.dart';
+import 'package:plant_app1/pages/splash_screen.dart';
 import 'package:flutter/gestures.dart';
+
 void main() {
   runApp(const MyApp());
 }
