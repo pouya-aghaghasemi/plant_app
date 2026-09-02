@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 class Constant {
   static Color primarycolor = const Color.fromARGB(255, 53, 136, 56);
-  static Color blackcolor = const Color.fromARGB(255, 138, 135, 135);
+  static Color blackcolor = const Color.fromARGB(255, 121, 119, 119);
 
   static String titleOne = 'گیاهان را بهتر از قبل درک کن';
   static String descriptionOne =

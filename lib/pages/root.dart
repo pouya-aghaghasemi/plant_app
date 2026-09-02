@@ -53,7 +53,7 @@ class _RootPageState extends State<RootPage> {
             );
           });
         },
-        backgroundColor: Constant.primarycolor,
+        backgroundColor: Constant.primarycolor.withValues(green: 0.5),
         child: Image.asset('assets/images/code-scan-two.png', height: 30),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
