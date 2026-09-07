@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:plant_app1/const/constant.dart';
+import 'package:plant_app1/models/models.dart';
 import 'package:plant_app1/pages/card_page.dart';
 import 'package:plant_app1/pages/favorite_page.dart';
 import 'package:plant_app1/pages/home_page.dart';
@@ -16,8 +17,16 @@ class RootPage extends StatefulWidget {
 
 class _RootPageState extends State<RootPage> {
   int bottomindex = 0;
-
-  List<Widget> page = [HomePage(), FavoritePage(), CardPage(), ProfilePage()];
+  List<Plant> favorites = [];
+  List<Plant> mycard = [];
+  List<Widget> page() {
+    return [
+      HomePage(),
+      FavoritePage(favoritePlant: favorites),
+      CardPage(cardPlant: mycard),
+      ProfilePage(),
+    ];
+  }
 
   List<IconData> icons = [
     Icons.home,
@@ -37,13 +46,22 @@ class _RootPageState extends State<RootPage> {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Icon(Icons.notifications),
-              Text(appBarTitle[bottomindex]),
+              Icon(
+                Icons.notifications,
+                color: const Color.fromARGB(255, 109, 109, 109),
+              ),
+              Text(
+                appBarTitle[bottomindex],
+                style: TextStyle(
+                  color: const Color.fromARGB(255, 109, 109, 109),
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
             ],
           ),
         ),
       ),
-      body: IndexedStack(index: bottomindex, children: page),
+      body: IndexedStack(index: bottomindex, children: page()),
       floatingActionButton: FloatingActionButton(
         onPressed: () {
           setState(() {
@@ -64,6 +82,11 @@ class _RootPageState extends State<RootPage> {
         onTap: (value) {
           setState(() {
             bottomindex = value;
+            final List<Plant> favoritePlant = Plant.getFavoritedPlants();
+            final List<Plant> cardPlant = Plant.addedToCartPlants();
+
+            favorites = favoritePlant.toSet().toList();
+            mycard = cardPlant.toSet().toList();
           });
         },
         activeColor: Constant.primarycolor,
